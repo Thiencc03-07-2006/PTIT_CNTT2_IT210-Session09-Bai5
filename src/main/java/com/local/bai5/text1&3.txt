@@ -1,0 +1,22 @@
+Kiến trúc & Data Flow
+Luồng xử lý
+
+User bấm link:
+
+/?lang=ja  hoặc  /?lang=ko
+LocaleChangeInterceptor “đánh chặn” request → đọc param lang
+Set Locale mới
+LocaleResolver (ta chọn Cookie) lưu lại vào client
+Thymeleaf render index.html → lấy text qua #{key} theo locale
+Lần truy cập sau → Cookie tự gửi lên → giữ nguyên ngôn ngữ
+🔧 Công cụ “đánh chặn”
+
+👉 LocaleChangeInterceptor
+
+interceptor.setParamName("lang");
+🎯 Chọn Resolver nào?
+❌ SessionLocaleResolver
+Mất khi đóng trình duyệt
+✅ CookieLocaleResolver (chọn)
+Lưu 30 ngày
+Thỏa yêu cầu “hôm sau vẫn nhớ”
